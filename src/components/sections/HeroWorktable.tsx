@@ -189,7 +189,7 @@ export function HeroWorktable() {
               {/* White Chin Area of Polaroid */}
               <div className="mt-3 flex items-center justify-between px-1">
                 <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">
-                  REF 001 // WORKTABLE
+                  REF 001 // THE BUILDER
                 </span>
                 <span className="font-handwriting text-lg text-neutral-700">
                   Ashesh
