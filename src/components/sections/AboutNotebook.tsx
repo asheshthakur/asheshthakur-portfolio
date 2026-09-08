@@ -1,0 +1,241 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { profile } from "@/data/profile";
+import { trajectoryMilestones, galleryPhotos, GalleryPhoto } from "@/data/trajectory";
+import { MapPin, ArrowRight, Check, X, Camera } from "lucide-react";
+
+export function AboutNotebook() {
+  const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+
+  React.useEffect(() => {
+    if (!selectedPhoto) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedPhoto(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    (window as any).lenis?.stop();
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+      (window as any).lenis?.start();
+    };
+  }, [selectedPhoto]);
+
+  return (
+    <section id="about" className="relative py-20 desk-surface border-t border-[#DDD8CE] overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="flex items-center justify-between gap-4 pb-8 mb-4 border-b border-[#DCD6C8]">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500 font-semibold mb-1">
+              THE OPEN NOTEBOOK // PERSONAL ARCHIVE
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-sans font-black tracking-tight text-[#111111]">
+              About &amp; Trajectory
+            </h2>
+          </div>
+
+          <div className="hidden md:flex items-center gap-2 text-right font-handwriting text-2xl text-neutral-600 rotate-1">
+            <span>Same guy. Different projects.</span>
+          </div>
+        </div>
+
+        {/* Top Grid: Open Notebook Bio Left + Evolution Timeline Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start my-8">
+          
+          {/* Left Column: Notebook Page with Portrait & Bio (6 cols) */}
+          <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD8CE] shadow-lg relative">
+            
+            {/* Masking tape top accent */}
+            <div className="absolute -top-3 left-10 w-24 h-5 masking-tape transform -rotate-1 z-10" />
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 mb-6 border-b border-neutral-100">
+              <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-neutral-900 shrink-0 border-2 border-white shadow-md rotate-[-2deg]">
+                <Image
+                  src="/assets/personal/polaroid-ashesh.jpg"
+                  alt="Ashesh Thakur"
+                  fill
+                  className="object-cover object-top"
+                  sizes="100px"
+                />
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-sans font-bold text-neutral-900">
+                  Ashesh Thakur
+                </h3>
+                <p className="font-mono text-xs text-[#E0533C] font-semibold uppercase tracking-wider mt-0.5">
+                  Creative Growth &amp; GTM Operator
+                </p>
+                <p className="font-handwriting text-xl text-neutral-600 mt-1">
+                  &ldquo;Give me a problem. I&rsquo;ll figure it out.&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-4 text-sm text-neutral-700 font-sans leading-relaxed">
+              {profile.bioFull.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+
+            {/* Core Capabilities & Skills Chips */}
+            <div className="mt-8 pt-6 border-t border-neutral-100">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-3">
+                CORE CAPABILITIES &amp; SOFTWARE STACK (24)
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {profile.skills.map((skill, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 rounded text-[11px] font-mono bg-[#FAF8F5] border border-[#E0DDD5] text-neutral-800 hover:border-neutral-900 transition-colors"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Evolution Timeline (6 cols) */}
+          <div className="lg:col-span-6 space-y-4">
+            <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 font-semibold mb-2 px-1">
+              THE CAREER PROGRESSION // OPERATIONAL CHAPTERS
+            </div>
+
+            {trajectoryMilestones.map((m, idx) => (
+              <div
+                key={idx}
+                className="bg-white p-5 sm:p-6 rounded-xl border border-[#DDD8CE] shadow-sm hover:shadow-md transition-shadow relative group"
+              >
+                <div className="flex items-center justify-between pb-2 mb-3 border-b border-neutral-100">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#111111] text-white">
+                      {m.era}
+                    </span>
+                    <span className="font-sans font-bold text-base text-neutral-900">
+                      {m.title}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-neutral-400">
+                    {m.location}
+                  </span>
+                </div>
+
+                <div className="font-mono text-xs text-neutral-500 font-medium mb-2">
+                  {m.role}
+                </div>
+
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4 font-light">
+                  {m.summary}
+                </p>
+
+                <div className="bg-[#FAF8F5] p-2.5 rounded-lg border border-[#E8E4DA] text-[11px] font-mono text-neutral-700 flex items-start gap-2">
+                  <span className="text-[#E0533C] font-bold">&rarr;</span>
+                  <span><strong>Takeaway:</strong> &ldquo;{m.takeaway}&rdquo;</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
+        {/* Bottom Section: Real Life & Behind The Scenes Photo Gallery */}
+        <div className="mt-14 pt-10 border-t border-[#DDD8CE]">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <Camera className="w-5 h-5 text-[#E0533C]" />
+              <h3 className="font-sans font-bold text-xl text-neutral-900">
+                Behind The Scenes &amp; Field Work
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-neutral-500">
+              {galleryPhotos.length} DOCUMENTED ARTIFACTS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {galleryPhotos.map((photo) => (
+              <div
+                key={photo.id}
+                onClick={() => setSelectedPhoto(photo)}
+                data-cursor="OPEN IMAGE"
+                className="group cursor-pointer bg-white p-3 rounded-xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-neutral-100 mb-3">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+                </div>
+                <div className="px-1">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 mb-1">
+                    <span className="font-semibold text-neutral-800">{photo.location}</span>
+                    <span>{photo.year}</span>
+                  </div>
+                  <h4 className="font-sans font-bold text-sm text-neutral-900 group-hover:text-[#E0533C] transition-colors">
+                    {photo.title}
+                  </h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      {/* Lightbox Modal */}
+      {selectedPhoto && (
+        <div 
+          data-lenis-prevent
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 modal-scroll-container overscroll-contain"
+          onClick={() => setSelectedPhoto(null)}
+        >
+          {/* Prominent Fixed Close Button */}
+          <button
+            onClick={() => setSelectedPhoto(null)}
+            className="fixed top-5 right-5 z-70 p-3 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 shadow-2xl transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            aria-label="Close"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          <div 
+            className="bg-white max-w-lg w-full p-5 rounded-2xl relative shadow-2xl animate-fadeIn border border-neutral-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-neutral-900 mb-4">
+              <Image
+                src={selectedPhoto.src}
+                alt={selectedPhoto.title}
+                fill
+                className="object-contain"
+                sizes="500px"
+              />
+            </div>
+
+            <div className="font-mono text-xs text-neutral-400 mb-1">
+              LOCATION: <span className="text-neutral-900 font-bold">{selectedPhoto.location}</span> · {selectedPhoto.year}
+            </div>
+            <h3 className="font-sans text-xl font-bold text-neutral-900">
+              {selectedPhoto.title}
+            </h3>
+            <p className="text-xs text-neutral-600 mt-2 font-mono leading-relaxed">
+              {selectedPhoto.caption}
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

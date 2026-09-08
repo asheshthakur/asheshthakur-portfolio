@@ -1,0 +1,6 @@
+<svg viewBox="0 0 260 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">Teach</text>
+  <text x="76" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="400" fill="#FFFFFF" letter-spacing="-0.5">For</text>
+  <path d="M96 8 L103 14 L110 8" stroke="#E0533C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">India</text>
+</svg>
