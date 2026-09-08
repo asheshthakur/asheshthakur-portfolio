@@ -28,6 +28,7 @@ const handwritingFont = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://asheshthakur.github.io/asheshthakur-portfolio"),
   title: "Ashesh Thakur: Creative Growth & GTM Operator",
   description: "Personal worktable and portfolio of Ashesh Thakur. GTM Strategy, AI Automation, Content Architecture, and Growth Systems.",
   keywords: [
