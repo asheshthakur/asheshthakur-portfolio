@@ -1,11 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { playgroundItems, PlaygroundItem } from "@/data/playground";
-import { Terminal, ArrowUpRight, FlaskConical, Sparkles, Check, Clock } from "lucide-react";
+import { ArrowUpRight, X, FlaskConical } from "lucide-react";
 
 export function PlaygroundSection() {
   const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
+  const [selectedItem, setSelectedItem] = useState<PlaygroundItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedItem) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedItem(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    (window as any).lenis?.stop();
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+      (window as any).lenis?.start();
+    };
+  }, [selectedItem]);
 
   const filters = ["ALL", "TESTING", "BUILDING", "EXPERIMENT", "ARCHIVED"];
 
@@ -72,8 +93,9 @@ export function PlaygroundSection() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
+              onClick={() => setSelectedItem(item)}
               data-cursor="RUN EXPERIMENT →"
-              className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col justify-between"
+              className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col justify-between cursor-pointer"
             >
               <div>
                 {/* Card Top Metadata */}
@@ -122,10 +144,18 @@ export function PlaygroundSection() {
                     ))}
                   </div>
 
-                  <div className="inline-flex items-center gap-1 font-mono text-xs text-neutral-900 font-semibold group-hover:text-[#E0533C] transition-colors shrink-0">
-                    <span className="hidden sm:inline">Inspect</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedItem(item);
+                    }}
+                    aria-label={`Inspect ${item.title}`}
+                    className="inline-flex items-center gap-1 font-mono text-xs text-neutral-900 font-semibold group-hover:text-[#E0533C] transition-colors shrink-0 cursor-pointer focus:outline-none focus-visible:underline"
+                  >
+                    <span>Inspect</span>
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -133,6 +163,106 @@ export function PlaygroundSection() {
         </div>
 
       </div>
+
+      {/* Experiment Inspector Modal */}
+      {selectedItem && (
+        <div
+          onClick={() => setSelectedItem(null)}
+          data-lenis-prevent
+          style={{ touchAction: "pan-y" }}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto overscroll-contain"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent
+            style={{ touchAction: "pan-y", WebkitOverflowScrolling: "touch" }}
+            className="bg-[#FAF8F5] w-full max-w-2xl rounded-2xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain relative border border-[#DDD8CE] modal-scroll-container my-auto animate-editorial-fade"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedItem(null)}
+              aria-label="Close experiment inspector"
+              className="absolute top-5 right-5 p-2 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 transition-colors z-20 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="border-b border-neutral-200 pb-5 mb-6 pr-10">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider border ${getStatusBadge(selectedItem.status)}`}>
+                  {selectedItem.status}
+                </span>
+                <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider">
+                  {selectedItem.type} · {selectedItem.date}
+                </span>
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-sans font-bold text-neutral-900 tracking-tight">
+                {selectedItem.title}
+              </h3>
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-1.5">
+                  OVERVIEW
+                </div>
+                <p className="text-sm sm:text-base text-neutral-700 font-sans leading-relaxed">
+                  {selectedItem.description}
+                </p>
+              </div>
+
+              {selectedItem.hypothesis && (
+                <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#DDD8CE]">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#E0533C] font-semibold mb-2">
+                    <FlaskConical className="w-3.5 h-3.5" />
+                    <span>WORKING HYPOTHESIS</span>
+                  </div>
+                  <p className="text-sm text-neutral-800 font-sans leading-relaxed">
+                    {selectedItem.hypothesis}
+                  </p>
+                </div>
+              )}
+
+              {selectedItem.howItWorks && selectedItem.howItWorks.length > 0 && (
+                <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#DDD8CE]">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-3">
+                    MECHANICS &amp; APPROACH
+                  </div>
+                  <ul className="space-y-2.5">
+                    {selectedItem.howItWorks.map((step, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                        <span className="font-mono text-[11px] font-bold text-neutral-400 mt-0.5">
+                          0{idx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {selectedItem.notes && (
+                <div className="p-3.5 rounded-xl bg-white border border-[#E8E4DA] text-xs font-mono text-neutral-700 flex items-start gap-2">
+                  <span className="text-[#E0533C] font-bold">&rarr;</span>
+                  <span><strong>Observation:</strong> {selectedItem.notes}</span>
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-neutral-200 flex flex-wrap gap-1.5">
+                {selectedItem.tags.map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 rounded text-[11px] font-mono bg-white text-neutral-700 border border-[#DDD8CE]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
