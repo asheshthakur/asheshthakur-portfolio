@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { playgroundItems, PlaygroundItem } from "@/data/playground";
-import { ArrowUpRight, X, FlaskConical } from "lucide-react";
+import { ArrowUpRight, X, FlaskConical, ExternalLink } from "lucide-react";
 
 export function PlaygroundSection() {
-  const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
   const [selectedItem, setSelectedItem] = useState<PlaygroundItem | null>(null);
 
   useEffect(() => {
@@ -28,29 +27,21 @@ export function PlaygroundSection() {
     };
   }, [selectedItem]);
 
-  const filters = ["ALL", "TESTING", "BUILDING", "EXPERIMENT", "ARCHIVED"];
-
-  const filteredItems = selectedFilter === "ALL"
-    ? playgroundItems
-    : playgroundItems.filter((item) => item.status === selectedFilter);
-
   const getStatusBadge = (status: PlaygroundItem["status"]) => {
     switch (status) {
-      case "TESTING":
-        return "bg-amber-100 text-amber-800 border-amber-200";
-      case "BUILDING":
-        return "bg-blue-100 text-blue-800 border-blue-200";
-      case "EXPERIMENT":
+      case "LIVE SYSTEM":
         return "bg-emerald-100 text-emerald-800 border-emerald-200";
-      case "ARCHIVED":
-        return "bg-neutral-100 text-neutral-600 border-neutral-200";
+      case "INTERNAL TOOL":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "AUTOMATION":
+        return "bg-amber-100 text-amber-800 border-amber-200";
       default:
         return "bg-neutral-100 text-neutral-700 border-neutral-200";
     }
   };
 
   return (
-    <section id="playground" className="relative py-16 desk-surface border-t border-[#DDD8CE] overflow-hidden">
+    <section id="builds" className="relative py-16 desk-surface border-t border-[#DDD8CE] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Editorial Section Header */}
@@ -58,43 +49,36 @@ export function PlaygroundSection() {
           <div>
             <div className="flex items-center gap-3">
               <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#141414]">
-                THE PLAYGROUND
+                BUILDS
               </h2>
               <div className="h-[1px] w-12 sm:w-20 bg-neutral-400" />
               <span className="font-mono text-[11px] text-[#E0533C] font-semibold">
-                SANDBOX / ACTIVE LAB
+                REAL SYSTEMS &amp; PROTOTYPES
               </span>
             </div>
             <p className="font-handwriting text-2xl text-neutral-600 mt-1">
-              &ldquo;Experiments that may or may not become something.&rdquo;
+              &ldquo;Working systems, internal tools, and automation pipelines I&rsquo;ve built.&rdquo;
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-            {filters.map((f) => (
-              <button
-                key={f}
-                onClick={() => setSelectedFilter(f)}
-                className={`px-3 py-1 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border ${
-                  selectedFilter === f
-                    ? "bg-[#111111] text-white border-[#111111]"
-                    : "bg-white text-neutral-600 border-[#DDD8CE] hover:border-neutral-400"
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+          <a
+            href="https://github.com/asheshthakur"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700 hover:text-neutral-950 transition-colors self-start sm:self-auto"
+          >
+            <span>VIEW ON GITHUB</span>
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
         </div>
 
-        {/* Playground Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredItems.map((item) => (
+        {/* Builds Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {playgroundItems.map((item) => (
             <div
               key={item.id}
               onClick={() => setSelectedItem(item)}
-              data-cursor="RUN EXPERIMENT →"
+              data-cursor="INSPECT BUILD →"
               className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col justify-between cursor-pointer"
             >
               <div>
@@ -249,15 +233,27 @@ export function PlaygroundSection() {
                 </div>
               )}
 
-              <div className="pt-4 border-t border-neutral-200 flex flex-wrap gap-1.5">
-                {selectedItem.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded text-[11px] font-mono bg-white text-neutral-700 border border-[#DDD8CE]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedItem.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2.5 py-1 rounded text-[11px] font-mono bg-white text-neutral-700 border border-[#DDD8CE]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={selectedItem.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#111111] text-white font-mono text-xs font-semibold hover:bg-neutral-800 transition-colors shrink-0 shadow-xs"
+                >
+                  <span>View on GitHub</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>

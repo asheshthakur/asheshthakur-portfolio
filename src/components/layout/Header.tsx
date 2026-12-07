@@ -51,10 +51,10 @@ export function Header() {
               ABOUT
             </a>
             <a
-              href="#playground"
+              href="#builds"
               className="hover:text-neutral-900 transition-colors relative py-1 hover:underline underline-offset-4 decoration-neutral-400"
             >
-              PLAYGROUND
+              BUILDS
             </a>
             <a
               href="#contact"
