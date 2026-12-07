@@ -61,8 +61,8 @@ export function CurrentlyThinking() {
           {/* Subtle masking tape corner accent */}
           <div className="absolute -top-3 right-12 w-28 h-5 masking-tape transform rotate-2 z-10" />
 
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-2 mb-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="flex items-center justify-center gap-2 mb-4">
               <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#DDD8CE] font-mono text-[10px] font-semibold tracking-wider uppercase text-neutral-600">
                 {currentThought.category}
               </span>
@@ -78,17 +78,17 @@ export function CurrentlyThinking() {
             </blockquote>
 
             {/* Analytical Supporting Body */}
-            <p className="font-sans text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-3xl mb-8">
+            <p className="font-sans text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-2xl mx-auto mb-8">
               {currentThought.body}
             </p>
 
             {/* Context Attribution */}
-            <div className="pt-5 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-neutral-400">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+            <div className="pt-5 border-t border-neutral-100 flex flex-col items-center justify-center gap-4 text-xs font-mono text-neutral-400">
+              <div className="flex items-center justify-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 shrink-0" />
                 <span>{currentThought.context}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center gap-2">
                 {thoughts.map((t, idx) => (
                   <button
                     key={t.id}
