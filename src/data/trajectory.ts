@@ -23,7 +23,7 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
     era: "2020-2021",
     title: "Social Media Marketing",
     location: "India · Remote",
-    role: "Social Media Marketing Intern, Eliquard (Dec 2020 – Feb 2021)",
+    role: "Social Media Marketing Intern, Eliquard (Dec 2020 - Feb 2021)",
     summary: "Early foundational marketing internship focusing on organic distribution, keyword discovery, and media strategy. Built initial intuition on search intent, audience engagement hooks, and content architecture.",
     skills: ["Media Marketing", "Keyword Research", "Content Planning", "Audience Research"],
     takeaway: "Distribution begins with understanding how search intent and content hooks intersect."
@@ -32,7 +32,7 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
     era: "2021",
     title: "Video Editing & Storytelling",
     location: "India · Remote",
-    role: "Video Editor Intern, StudyRoom (Sep 2021 – Oct 2021)",
+    role: "Video Editor Intern, StudyRoom (Sep 2021 - Oct 2021)",
     summary: "Intensive 2-month video editing and content development role. Handled fast-turnaround video cuts, narrative pacing, and asset assembly for educational digital modules.",
     skills: ["Content Development", "Video Editing", "Pacing & Retention", "Asset Assembly"],
     takeaway: "Retention is engineered second by second; narrative momentum is everything."
