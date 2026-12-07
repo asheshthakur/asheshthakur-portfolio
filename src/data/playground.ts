@@ -23,6 +23,7 @@ export const playgroundItems: PlaygroundItem[] = [
     date: "Nov 2026",
     tags: ["JavaScript", "Lead Intelligence", "UAE & India", "Zero-Cost Stack"],
     githubUrl: "https://github.com/asheshthakur/lucidmediax-prospecting",
+    image: "/assets/builds/lucidmediax-prospecting.png",
     notes: "Built to replace manual prospect research with repeatable local qualification workflows.",
     hypothesis: "Consistent outbound client acquisition improves when lead discovery, qualification, and outreach prep live in one lightweight tool.",
     howItWorks: [

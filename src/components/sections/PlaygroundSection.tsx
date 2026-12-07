@@ -98,6 +98,19 @@ export function PlaygroundSection() {
                   </span>
                 </div>
 
+                {/* Card Preview Thumbnail */}
+                {item.image && (
+                  <div className="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-neutral-900 mb-4 border border-neutral-200">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-top group-hover:scale-102 transition-transform duration-500 ease-out"
+                      sizes="(max-width: 768px) 100vw, 420px"
+                    />
+                  </div>
+                )}
+
                 {/* Title & Description */}
                 <h3 className="font-sans font-bold text-lg text-neutral-900 group-hover:text-[#E0533C] transition-colors mb-2">
                   {item.title}
