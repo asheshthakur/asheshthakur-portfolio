@@ -41,7 +41,7 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
     era: "2017-2025",
     title: "Creator Sandbox",
     location: "New Delhi, India",
-    role: "Solo Creator & Video Editor (@ashnetr)",
+    role: "Solo Creator & Video Editor (@ashnetr & @simplyashnetr)",
     summary: "Dedicated years to mastering storytelling, Premiere Pro, After Effects, and YouTube packaging. Built an organic community of 23,000+ subscribers and generated 760,000+ views through pure content pacing and hook optimization.",
     skills: ["Video Production", "Scriptwriting", "Thumbnail Psychology", "Community Building", "Live Broadcasting"],
     takeaway: "Taught me the brutal truth of the open attention market: if your hook is weak, nothing else matters."

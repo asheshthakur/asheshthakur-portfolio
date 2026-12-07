@@ -1,8 +1,15 @@
+export interface CreatorChannel {
+  platform: "YouTube" | "Twitch" | "Facebook" | "Instagram";
+  handle: string;
+  url: string;
+}
+
 export interface CreatorData {
   handle: string;
   headline: string;
   tagline: string;
   story: string;
+  channels: CreatorChannel[];
   stats: {
     metric: string;
     label: string;
@@ -22,10 +29,42 @@ export interface CreatorData {
 }
 
 export const creatorData: CreatorData = {
-  handle: "@ashnetr",
+  handle: "@ashnetr & @simplyashnetr",
   headline: "Understanding Attention from the Inside Out",
   tagline: "Before advising brands on GTM and distribution, I spent years competing in the open creator arena.",
-  story: "As a solo creator under the moniker 'Ashnetr', I built an audience of 23,000+ across YouTube, Instagram, and Twitch from scratch. I didn't have an ad budget or an agency team-every subscriber was earned through rigorous script pacing, psychological thumbnail packaging, audio design, and real-time live stream audience retention. That battle-tested experience is the foundation of my GTM philosophy: value without distribution is invisible, and distribution without retention is waste.",
+  story: "As a solo creator across @ashnetr and @simplyashnetr, I built an audience of 23,000+ across YouTube, Instagram, Twitch, and Facebook from scratch. I didn't have an ad budget or an agency team - every subscriber was earned through rigorous script pacing, psychological thumbnail packaging, audio design, and real-time live stream audience retention. That battle-tested experience is the foundation of my GTM philosophy: value without distribution is invisible, and distribution without retention is waste.",
+  channels: [
+    {
+      platform: "YouTube",
+      handle: "@ASHNETR",
+      url: "https://www.youtube.com/@ASHNETR"
+    },
+    {
+      platform: "YouTube",
+      handle: "@SIMPLYASHNETR",
+      url: "https://www.youtube.com/@SIMPLYASHNETR"
+    },
+    {
+      platform: "Twitch",
+      handle: "twitch.tv/ashnetr",
+      url: "https://www.twitch.tv/ashnetr"
+    },
+    {
+      platform: "Facebook",
+      handle: "facebook.com/ashnetr",
+      url: "https://www.facebook.com/ashnetr"
+    },
+    {
+      platform: "Instagram",
+      handle: "@ashnetr",
+      url: "https://www.instagram.com/ashnetr"
+    },
+    {
+      platform: "Instagram",
+      handle: "@simplyashnetr",
+      url: "https://www.instagram.com/simplyashnetr"
+    }
+  ],
   stats: [
     {
       metric: "23,000+",

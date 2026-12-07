@@ -50,7 +50,7 @@ export function CreatorModal({ onClose }: { onClose: () => void }) {
         <div className="pb-6 mb-6 border-b border-neutral-200">
           <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-red-100 border border-red-200 text-red-800 text-[10px] font-mono tracking-wider uppercase mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-            <span>THE CREATOR SANDBOX // @ASHNETR</span>
+            <span>THE CREATOR SANDBOX // @ASHNETR &amp; @SIMPLYASHNETR</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-sans font-black text-neutral-900 tracking-tight">
@@ -65,6 +65,27 @@ export function CreatorModal({ onClose }: { onClose: () => void }) {
             <p className="text-xs sm:text-sm font-sans italic text-neutral-800 leading-relaxed">
               &ldquo;{creatorData.story}&rdquo;
             </p>
+          </div>
+
+          {/* Creator Channels & Handles */}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {creatorData.channels.map((ch, idx) => (
+              <a
+                key={idx}
+                href={ch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E2DDD3] hover:border-neutral-900 text-xs font-mono text-neutral-800 transition-colors shadow-2xs group"
+              >
+                <span className="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
+                  {ch.platform}
+                </span>
+                <span className="font-semibold text-neutral-900 group-hover:text-[#E0533C] transition-colors">
+                  {ch.handle}
+                </span>
+                <ExternalLink className="w-3 h-3 text-neutral-400 group-hover:text-neutral-900 transition-colors" />
+              </a>
+            ))}
           </div>
         </div>
 
