@@ -44,7 +44,7 @@ export const reventCase: ReventCaseStudy = {
   subtitle: "GTM Penetration Framework for Enterprise AI Automation in the UAE SME Sector",
   company: "Revent AI Labs",
   role: "GTM & Growth Strategist",
-  timeframe: "Dubai, UAE · 2024 - 2025",
+  timeframe: "Dubai, UAE · June 2026 - Present",
   location: "Dubai, UAE",
   thesis: "While enterprise leaders prioritize AI, over 91% of SMEs remain paralyzed between high-cost developer consultancies and fragile no-code templates. GTM success requires a structured adoption bridge: progressing from low-risk workflow ingestion to bespoke autonomous agents.",
   overview: "Formulated a rigorous market penetration framework across 550,000+ UAE SMEs, conducted structured competitive intelligence, and engineered an automated headless intelligence crawler to monitor regional narrative shifts and procurement triggers in real time.",

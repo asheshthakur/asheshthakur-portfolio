@@ -48,24 +48,15 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
   },
   {
     era: "2022-2025",
-    title: "Founding LucidMediax",
+    title: "Founding LucidMediax & B2B Expansion",
     location: "India & Remote",
     role: "Founder & Creative Director",
-    summary: "Turned creative skills into an independent digital agency. Led end-to-end creative direction, performance marketing, and digital identity for 9+ brand clients spanning integrative medicine (AATMA), corporate gifting (Big Bars), and esports (Team TxT).",
-    skills: ["Creative Direction", "Brand Identity", "Performance Marketing", "Client Pitching", "Team Leadership"],
-    takeaway: "Realized that great creative is meaningless without a distribution channel and commercial strategy."
+    summary: "Turned creative skills into an independent digital agency. Led end-to-end creative direction, performance marketing, full-funnel CRO, corporate presentation decks, and executive storytelling for 10 client brands spanning integrative medicine (AATMA), corporate gifting (Big Bars), healthcare (Rediscover Health), and esports (Team TxT).",
+    skills: ["Creative Direction", "Brand Identity", "Performance Marketing", "Full-Funnel CRO", "B2B Sales Collateral"],
+    takeaway: "Great creative only compounds when connected directly to distribution, pipeline generation, and P&L."
   },
   {
-    era: "2023-2025",
-    title: "Performance & B2B Expansion",
-    location: "India & Remote",
-    role: "Growth & Brand Strategist",
-    summary: "Deepened capabilities into full-funnel acquisition: customer journey mapping, conversion rate optimization, corporate presentation decks, and executive storytelling.",
-    skills: ["Full-Funnel CRO", "B2B Sales Collateral", "Patient Acquisition", "Paid Social Architecture"],
-    takeaway: "Connecting creative intuition directly to P&L and pipeline generation."
-  },
-  {
-    era: "2025-Present",
+    era: "Jun 2026-Present",
     title: "Dubai, AI Systems & Enterprise GTM",
     location: "Dubai, United Arab Emirates",
     role: "GTM Strategist, Revent AI Labs & MBA",
