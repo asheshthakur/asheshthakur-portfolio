@@ -27,7 +27,7 @@ export function AboutNotebook() {
   }, [selectedPhoto]);
 
   return (
-    <section id="about" className="relative py-20 desk-surface border-t border-[#DDD8CE] overflow-hidden">
+    <section id="about" className="relative py-20 desk-surface border-t border-[#DDD8CE] overflow-x-clip">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -50,7 +50,7 @@ export function AboutNotebook() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start my-8">
           
           {/* Left Column: Notebook Page with Portrait & Bio (6 cols) */}
-          <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD8CE] shadow-lg relative">
+          <div className="lg:col-span-6 lg:sticky lg:top-24 bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD8CE] shadow-lg relative">
             
             {/* Masking tape top accent */}
             <div className="absolute -top-3 left-10 w-24 h-5 masking-tape transform -rotate-1 z-10" />

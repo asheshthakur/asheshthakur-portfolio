@@ -42,7 +42,7 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen w-full bg-[#EFECE6] text-[#141414] overflow-x-hidden selection:bg-[#141414] selection:text-[#FAF8F5] paper-grain">
+      <div className="relative min-h-screen w-full bg-[#EFECE6] text-[#141414] overflow-x-clip selection:bg-[#141414] selection:text-[#FAF8F5] paper-grain">
         
         {/* Subtle Contextual Tooltip Cursor (disabled on touch/reduced motion) */}
         <ContextualCursor />
