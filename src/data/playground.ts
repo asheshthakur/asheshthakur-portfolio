@@ -58,6 +58,7 @@ export const playgroundItems: PlaygroundItem[] = [
     date: "Sep 2026",
     tags: ["Python", "Playwright", "GitHub Actions", "Supabase"],
     githubUrl: "https://github.com/asheshthakur/revent-content-intel",
+    image: "/assets/builds/revent-content-intel.png",
     notes: "Scheduled daily via GitHub Actions on zero-paid-API infrastructure.",
     hypothesis: "Content strategy becomes sharper when daily competitor social signals and trend shifts automatically feed into a rolling 7-day calendar.",
     howItWorks: [
