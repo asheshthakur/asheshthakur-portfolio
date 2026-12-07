@@ -7,6 +7,7 @@ export interface PlaygroundItem {
   date: string;
   tags: string[];
   githubUrl: string;
+  image?: string;
   notes?: string;
   hypothesis?: string;
   howItWorks?: string[];
@@ -39,6 +40,7 @@ export const playgroundItems: PlaygroundItem[] = [
     date: "Oct 2026",
     tags: ["Next.js", "TypeScript", "Cloudflare Workers", "Cloudflare D1"],
     githubUrl: "https://github.com/asheshthakur/revent-task-workspace",
+    image: "/assets/builds/veya-dashboard.png",
     notes: "Runs on serverless edge infrastructure (Cloudflare Workers + D1) with zero mandatory monthly hosting cost.",
     hypothesis: "Small teams move faster when task tracking, work management, and basic finance live in one fast, distraction-free workspace.",
     howItWorks: [

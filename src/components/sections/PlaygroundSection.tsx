@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { playgroundItems, PlaygroundItem } from "@/data/playground";
 import { ArrowUpRight, X, FlaskConical, ExternalLink } from "lucide-react";
 
@@ -187,6 +188,18 @@ export function PlaygroundSection() {
             </div>
 
             <div className="space-y-5">
+              {selectedItem.image && (
+                <div className="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-neutral-900 border border-[#DDD8CE] shadow-xs">
+                  <Image
+                    src={selectedItem.image}
+                    alt={`${selectedItem.title} preview`}
+                    fill
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 680px"
+                  />
+                </div>
+              )}
+
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-1.5">
                   OVERVIEW
