@@ -1,12 +1,73 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowDown } from "lucide-react";
 
 export function HeroWorktable() {
+  const [mounted, setMounted] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const polaroidRef = useRef<HTMLDivElement>(null);
+  const backLayerRef = useRef<HTMLDivElement>(null);
+  const frontLayerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (prefersReduced || !finePointer) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = heroRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+
+    const handlePointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+
+      if (backLayerRef.current) {
+        backLayerRef.current.style.transform = `translate3d(${currentX * -5}px, ${currentY * -4}px, 0)`;
+      }
+      if (polaroidRef.current) {
+        polaroidRef.current.style.transform = `translate3d(${currentX * 4}px, ${currentY * 3}px, 0)`;
+      }
+      if (frontLayerRef.current) {
+        frontLayerRef.current.style.transform = `translate3d(${currentX * 8}px, ${currentY * 6}px, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const section = heroRef.current;
+    section?.addEventListener("pointermove", handlePointerMove, { passive: true });
+    section?.addEventListener("pointerleave", handlePointerLeave);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      section?.removeEventListener("pointermove", handlePointerMove);
+      section?.removeEventListener("pointerleave", handlePointerLeave);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative min-h-screen pt-24 pb-16 md:pt-32 md:pb-24 w-full overflow-hidden desk-surface flex flex-col justify-between"
     >
@@ -33,8 +94,8 @@ export function HeroWorktable() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M8 12 Q 24 10, 26 26" />
-                  <path d="M20 23 L 26 28 L 29 20" />
+                  <path d="M8 12 Q 24 10, 26 26" className="animate-draw-arrow" />
+                  <path d="M20 23 L 26 28 L 29 20" className="animate-draw-arrow" />
                 </svg>
               </div>
             </div>
@@ -108,16 +169,24 @@ export function HeroWorktable() {
           </div>
 
           {/* RIGHT: Master Physical Worktable Layering (7 cols) */}
-          <div className="lg:col-span-7 relative h-[580px] sm:h-[640px] w-full flex items-center justify-center">
-            
-            {/* 1. TOP RIGHT SCRIPT: "Better Brands Brighter People" */}
-            <div className="absolute top-2 sm:top-6 right-8 sm:right-28 z-10 pointer-events-none select-none">
-              <p className="font-handwriting text-2xl sm:text-3xl text-neutral-800 leading-tight text-right transform rotate-2">
-                Better<br />
-                Brands<br />
-                Brighter<br />
-                People
-              </p>
+          <div
+            className="lg:col-span-7 relative h-[580px] sm:h-[640px] w-full flex items-center justify-center"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? "translate3d(0, 0, 0)" : "translate3d(0, 12px, 0)",
+              transition: "opacity 550ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 120ms, transform 550ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 120ms",
+            }}
+          >
+            <div ref={backLayerRef} className="contents lg:block lg:absolute lg:inset-0 pointer-events-none">
+              {/* 1. TOP RIGHT SCRIPT: "Better Brands Brighter People" */}
+              <div className="absolute top-2 sm:top-6 right-8 sm:right-28 z-10 pointer-events-none select-none">
+                <p className="font-handwriting text-2xl sm:text-3xl text-neutral-800 leading-tight text-right transform rotate-2">
+                  Better<br />
+                  Brands<br />
+                  Brighter<br />
+                  People
+                </p>
+              </div>
             </div>
 
             {/* 2. BLACK SLATE NOTEBOOK (Left of Central Photo) */}
@@ -171,7 +240,8 @@ export function HeroWorktable() {
             </div>
 
             {/* 4. THE MASTER CENTRAL POLAROID: ASHESH THAKUR */}
-            <div className="relative z-20 w-64 sm:w-80 md:w-[340px] bg-[#FAF8F5] p-3 sm:p-4 pb-8 sm:pb-12 rounded-sm shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] transform rotate-1 hover:rotate-0 transition-transform duration-500 border border-[#E6E1D8] group">
+            <div ref={polaroidRef} className="relative z-20 will-change-transform">
+            <div className="relative w-64 sm:w-80 md:w-[340px] bg-[#FAF8F5] p-3 sm:p-4 pb-8 sm:pb-12 rounded-sm shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] transform rotate-1 hover:rotate-0 transition-transform duration-500 border border-[#E6E1D8] group">
               {/* Masking tape at top of polaroid */}
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 masking-tape transform rotate-1 z-30" />
               
@@ -196,9 +266,11 @@ export function HeroWorktable() {
                 </span>
               </div>
             </div>
+            </div>
 
             {/* 5. WHITE SCRAP NOTE (Below Center-Right of Photo) */}
-            <div className="absolute left-1/2 translate-x-12 sm:translate-x-16 bottom-2 sm:bottom-6 z-25 w-40 sm:w-48 bg-white/95 p-3 rounded-lg shadow-md transform -rotate-3 border border-neutral-200">
+            <div ref={frontLayerRef} className="contents lg:block lg:absolute lg:inset-0 pointer-events-none z-25">
+            <div className="absolute left-1/2 translate-x-12 sm:translate-x-16 bottom-2 sm:bottom-6 z-25 w-40 sm:w-48 bg-white/95 p-3 rounded-lg shadow-md transform -rotate-3 border border-neutral-200 pointer-events-auto">
               <div className="font-handwriting text-xl sm:text-2xl text-neutral-800 leading-snug">
                 Ideas<br />
                 Content<br />
@@ -209,6 +281,7 @@ export function HeroWorktable() {
               <div className="font-handwriting text-3xl text-neutral-800 text-right -mt-4">
                 ☺
               </div>
+            </div>
             </div>
 
             {/* 6. POLAROID TOP-RIGHT: SUNSET PHOTOGRAPH */}

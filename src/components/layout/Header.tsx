@@ -1,16 +1,24 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
 
 export function Header() {
   const [scrolled, setScrolled] = useState<boolean>(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      const y = window.scrollY;
+      setScrolled(y > 30);
+
+      if (progressRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -84,6 +92,14 @@ export function Header() {
 
         </div>
       </div>
+
+      {/* Editorial Reading Progress Hairline */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E0533C]/70 origin-left pointer-events-none"
+        style={{ transform: "scaleX(0)" }}
+      />
     </header>
   );
 }

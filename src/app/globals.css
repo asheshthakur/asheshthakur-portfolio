@@ -144,6 +144,12 @@
   animation: drawUnderline 700ms var(--ease-out) 220ms forwards;
 }
 
+.animate-draw-arrow {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: drawUnderline 500ms var(--ease-out) 150ms forwards;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
