@@ -1,8 +1,11 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface BrandItem {
   name: string;
@@ -13,6 +16,30 @@ interface BrandItem {
 }
 
 export function BrandsWorkedWith() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".brand-tile", {
+        y: 36,
+        scale: 0.94,
+        opacity: 0,
+        duration: 0.7,
+        stagger: { amount: 0.45, from: "start" },
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   const brands: BrandItem[] = [
     {
       name: "Revent",
@@ -89,7 +116,7 @@ export function BrandsWorkedWith() {
   ];
 
   return (
-    <div className="relative w-full bg-[#111111] text-[#FAF8F5] pt-16 pb-14 overflow-hidden">
+    <div ref={sectionRef} className="relative w-full bg-[#111111] text-[#FAF8F5] pt-16 pb-14 overflow-hidden">
       
       {/* Torn paper edge transition running along top */}
       <div className="absolute top-0 inset-x-0 -translate-y-[98%] w-full overflow-hidden leading-none z-20 pointer-events-none">
@@ -136,7 +163,7 @@ export function BrandsWorkedWith() {
           {brands.map((b, idx) => (
             <div
               key={idx}
-              className="min-h-[110px] sm:min-h-[125px] p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 hover:border-neutral-600 transition-all flex flex-col items-center justify-between text-center group"
+              className="brand-tile min-h-[110px] sm:min-h-[125px] p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 hover:border-neutral-600 transition-all flex flex-col items-center justify-between text-center group"
             >
               {/* Logo Stage */}
               <div className="w-full flex-1 flex items-center justify-center py-1">

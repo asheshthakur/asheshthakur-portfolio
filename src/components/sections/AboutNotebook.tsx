@@ -1,14 +1,60 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "@/data/profile";
 import { trajectoryMilestones, galleryPhotos, GalleryPhoto } from "@/data/trajectory";
 import { MapPin, ArrowRight, Check, X, Camera } from "lucide-react";
 import { Reveal } from "@/components/canvas/Reveal";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function AboutNotebook() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const lucyFrameRef = useRef<HTMLDivElement>(null);
+  const lucyImgRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (lucyFrameRef.current && lucyImgRef.current) {
+        gsap.fromTo(
+          lucyFrameRef.current,
+          { clipPath: "inset(14% 0% 14% 0% round 12px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 12px)",
+            duration: 1.05,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: lucyFrameRef.current,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          lucyImgRef.current,
+          { scale: 1.14 },
+          {
+            scale: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: lucyFrameRef.current,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      }
+    });
+
+    return () => mm.revert();
+  }, []);
 
   React.useEffect(() => {
     if (!selectedPhoto) return;
@@ -178,14 +224,19 @@ export function AboutNotebook() {
                     data-cursor="OPEN IMAGE"
                     className="lg:col-span-5 group cursor-pointer"
                   >
-                    <div className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-xl overflow-hidden bg-neutral-100 border border-[#E8E4DA] shadow-sm">
-                      <Image
-                        src={galleryPhotos[0].src}
-                        alt={galleryPhotos[0].title}
-                        fill
-                        className="object-cover object-center group-hover:scale-102 transition-transform duration-500 ease-out"
-                        sizes="(max-width: 1024px) 100vw, 460px"
-                      />
+                    <div
+                      ref={lucyFrameRef}
+                      className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-xl overflow-hidden bg-neutral-100 border border-[#E8E4DA] shadow-sm"
+                    >
+                      <div ref={lucyImgRef} className="relative w-full h-full">
+                        <Image
+                          src={galleryPhotos[0].src}
+                          alt={galleryPhotos[0].title}
+                          fill
+                          className="object-cover object-center group-hover:scale-102 transition-transform duration-500 ease-out"
+                          sizes="(max-width: 1024px) 100vw, 460px"
+                        />
+                      </div>
                     </div>
                   </div>
 

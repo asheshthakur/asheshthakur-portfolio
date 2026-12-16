@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { SmoothScroll } from "@/components/canvas/SmoothScroll";
 import { Header } from "@/components/layout/Header";
 import { HeroWorktable } from "@/components/sections/HeroWorktable";
+import { KineticMarquee } from "@/components/canvas/KineticMarquee";
 import { FeaturedWorkTable } from "@/components/sections/FeaturedWorkTable";
 import { BrandsWorkedWith } from "@/components/sections/BrandsWorkedWith";
 import { AboutNotebook } from "@/components/sections/AboutNotebook";
@@ -53,6 +54,7 @@ export default function Home() {
         {/* The Master Visual Worktable Composition */}
         <main className="w-full">
           <HeroWorktable />
+          <KineticMarquee />
           <FeaturedWorkTable onSelectProject={handleSelectProject} />
           <BrandsWorkedWith />
           <AboutNotebook />

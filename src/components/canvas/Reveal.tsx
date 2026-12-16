@@ -13,7 +13,7 @@ export function Reveal({
   children,
   delay = 0,
   className = "",
-  y = 14,
+  y = 34,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -51,8 +51,10 @@ export function Reveal({
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${y}px, 0)`,
-        transition: `opacity 450ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) ${delay}ms, transform 450ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) ${delay}ms`,
+        transform: visible
+          ? "translate3d(0, 0, 0) scale(1)"
+          : `translate3d(0, ${y}px, 0) scale(0.97)`,
+        transition: `opacity 650ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) ${delay}ms, transform 650ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) ${delay}ms`,
         willChange: visible ? "auto" : "opacity, transform",
       }}
     >
