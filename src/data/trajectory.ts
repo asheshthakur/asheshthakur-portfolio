@@ -122,15 +122,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     aspect: "portrait"
   },
   {
-    id: "my-first-inspiration",
-    title: "My First Inspiration",
-    location: "India",
-    year: "2024",
-    src: "/assets/personal/parents.jpg",
-    caption: "The people who shaped the values I carry into everything I build.",
-    aspect: "landscape"
-  },
-  {
     id: "lucy-lucidmediax",
     title: "The Inspiration Behind LucidMediax",
     location: "Home",
