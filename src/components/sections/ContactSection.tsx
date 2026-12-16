@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Mail, Copy, Check, ArrowRight, ArrowUpRight, MapPin, Send } from "lucide-react";
 import { profile } from "@/data/profile";
+import { Reveal } from "@/components/canvas/Reveal";
 
 export function ContactSection() {
   const [copied, setCopied] = useState<boolean>(false);
@@ -27,28 +28,31 @@ export function ContactSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Top Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#DCD6C8]">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500 font-semibold mb-2">
-              DISPATCH // DIRECT LINE
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#DCD6C8]">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500 font-semibold mb-2">
+                DISPATCH // DIRECT LINE
+              </div>
+              <h2 className="text-4xl sm:text-6xl font-sans font-black tracking-tight text-[#111111] uppercase leading-none">
+                LET&rsquo;S MAKE<br />
+                SOMETHING MOVE.
+              </h2>
             </div>
-            <h2 className="text-4xl sm:text-6xl font-sans font-black tracking-tight text-[#111111] uppercase leading-none">
-              LET&rsquo;S MAKE<br />
-              SOMETHING MOVE.
-            </h2>
-          </div>
 
-          <div className="flex flex-col items-start md:items-end gap-1 font-mono text-xs text-neutral-600">
-            <span className="text-emerald-700 font-semibold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              AVAILABLE FOR HIGH-IMPACT ROLES &amp; SPRINT ENGAGEMENTS
-            </span>
-            <span>Dubai, UAE / India · Global Remote</span>
+            <div className="flex flex-col items-start md:items-end gap-1 font-mono text-xs text-neutral-600">
+              <span className="text-emerald-700 font-semibold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                AVAILABLE FOR HIGH-IMPACT ROLES &amp; SPRINT ENGAGEMENTS
+              </span>
+              <span>Dubai, UAE / India · Global Remote</span>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Contact Desk Grid: Direct Email on Left + Fast Note on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-6">
+        <Reveal delay={80}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-6">
           
           {/* Left Column: Direct Access & Channels (6 cols) */}
           <div className="lg:col-span-6 space-y-6">
@@ -174,6 +178,7 @@ export function ContactSection() {
           </div>
 
         </div>
+        </Reveal>
 
       </div>
     </section>

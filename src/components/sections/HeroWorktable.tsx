@@ -70,7 +70,7 @@ export function HeroWorktable() {
                 strokeLinecap="round"
                 preserveAspectRatio="none"
               >
-                <path d="M2 9 Q 80 3, 160 8 T 318 7" />
+                <path d="M2 9 Q 80 3, 160 8 T 318 7" className="animate-draw-underline" />
               </svg>
             </div>
 

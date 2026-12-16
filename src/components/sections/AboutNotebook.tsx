@@ -5,6 +5,7 @@ import Image from "next/image";
 import { profile } from "@/data/profile";
 import { trajectoryMilestones, galleryPhotos, GalleryPhoto } from "@/data/trajectory";
 import { MapPin, ArrowRight, Check, X, Camera } from "lucide-react";
+import { Reveal } from "@/components/canvas/Reveal";
 
 export function AboutNotebook() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
@@ -31,20 +32,22 @@ export function AboutNotebook() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex items-center justify-between gap-4 pb-8 mb-4 border-b border-[#DCD6C8]">
-          <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500 font-semibold mb-1">
-              THE OPEN NOTEBOOK // PERSONAL ARCHIVE
+        <Reveal>
+          <div className="flex items-center justify-between gap-4 pb-8 mb-4 border-b border-[#DCD6C8]">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-neutral-500 font-semibold mb-1">
+                THE OPEN NOTEBOOK // PERSONAL ARCHIVE
+              </div>
+              <h2 className="text-4xl sm:text-5xl font-sans font-black tracking-tight text-[#111111]">
+                About &amp; Trajectory
+              </h2>
             </div>
-            <h2 className="text-4xl sm:text-5xl font-sans font-black tracking-tight text-[#111111]">
-              About &amp; Trajectory
-            </h2>
-          </div>
 
-          <div className="hidden md:flex items-center gap-2 text-right font-handwriting text-2xl text-neutral-600 rotate-1">
-            <span>Same guy. Different projects.</span>
+            <div className="hidden md:flex items-center gap-2 text-right font-handwriting text-2xl text-neutral-600 rotate-1">
+              <span>Same guy. Different projects.</span>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Top Grid: Open Notebook Bio Left + Evolution Timeline Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start my-8">
@@ -110,10 +113,10 @@ export function AboutNotebook() {
             </div>
 
             {trajectoryMilestones.map((m, idx) => (
-              <div
-                key={idx}
-                className="bg-white p-5 sm:p-6 rounded-xl border border-[#DDD8CE] shadow-sm hover:shadow-md transition-shadow relative group"
-              >
+              <Reveal key={idx} delay={idx * 50}>
+                <div
+                  className="bg-white p-5 sm:p-6 rounded-xl border border-[#DDD8CE] shadow-sm hover:shadow-md transition-shadow relative group"
+                >
                 <div className="flex items-center justify-between pb-2 mb-3 border-b border-neutral-100">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#111111] text-white">
@@ -141,6 +144,7 @@ export function AboutNotebook() {
                   <span><strong>Takeaway:</strong> &ldquo;{m.takeaway}&rdquo;</span>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
 
@@ -161,13 +165,13 @@ export function AboutNotebook() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {galleryPhotos.map((photo) => (
-              <div
-                key={photo.id}
-                onClick={() => setSelectedPhoto(photo)}
-                data-cursor="OPEN IMAGE"
-                className="group cursor-pointer bg-white p-3 rounded-xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
-              >
+            {galleryPhotos.map((photo, idx) => (
+              <Reveal key={photo.id} delay={(idx % 4) * 55}>
+                <div
+                  onClick={() => setSelectedPhoto(photo)}
+                  data-cursor="OPEN IMAGE"
+                  className="group cursor-pointer bg-white p-3 rounded-xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
+                >
                 <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-neutral-100 mb-3">
                   <Image
                     src={photo.src}
@@ -188,6 +192,7 @@ export function AboutNotebook() {
                   </h4>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

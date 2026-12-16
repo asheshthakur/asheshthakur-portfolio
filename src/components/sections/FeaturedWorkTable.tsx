@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Sparkles, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/canvas/Reveal";
 
 export interface FeaturedWorkItem {
   id: "revent" | "lucidmediax" | "ashnetr";
@@ -54,35 +55,37 @@ export function FeaturedWorkTable({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-4 border-b border-[#DCD6C8]">
-          <div className="flex items-center gap-3">
-            <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#141414]">
-              FEATURED WORK
-            </h2>
-            <div className="h-[1px] w-12 sm:w-24 bg-neutral-400" />
-            <span className="font-mono text-[11px] text-neutral-500 hidden md:inline">
-              3 CORE PILLARS
-            </span>
-          </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-4 border-b border-[#DCD6C8]">
+            <div className="flex items-center gap-3">
+              <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#141414]">
+                FEATURED WORK
+              </h2>
+              <div className="h-[1px] w-12 sm:w-24 bg-neutral-400" />
+              <span className="font-mono text-[11px] text-neutral-500 hidden md:inline">
+                3 CORE PILLARS
+              </span>
+            </div>
 
-          <button
-            onClick={() => onSelectProject("lucidmediax")}
-            className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700 hover:text-neutral-950 transition-colors self-start sm:self-auto"
-          >
-            <span>EXPLORE CLIENT ARCHIVE (10 BRANDS)</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
+            <button
+              onClick={() => onSelectProject("lucidmediax")}
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700 hover:text-neutral-950 transition-colors self-start sm:self-auto"
+            >
+              <span>EXPLORE CLIENT ARCHIVE (10 BRANDS)</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </Reveal>
 
         {/* 3 Prominent Homepage Featured Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {cards.map((card) => (
-            <div
-              key={card.id}
-              onClick={() => onSelectProject(card.id)}
-              data-cursor="VIEW PROJECT →"
-              className="bg-white p-3.5 pb-5 rounded-2xl border border-[#D8D2C5] shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer flex flex-col justify-between group relative"
-            >
+          {cards.map((card, idx) => (
+            <Reveal key={card.id} delay={idx * 70} className="flex">
+              <div
+                onClick={() => onSelectProject(card.id)}
+                data-cursor="VIEW PROJECT →"
+                className="bg-white p-3.5 pb-5 rounded-2xl border border-[#D8D2C5] shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer flex flex-col justify-between group relative w-full"
+              >
               {/* Top Badge */}
               <div className="flex items-center justify-between pb-2.5 mb-2 px-1 border-b border-neutral-100">
                 <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-900 text-white uppercase tracking-wider">
@@ -127,6 +130,7 @@ export function FeaturedWorkTable({
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { playgroundItems, PlaygroundItem } from "@/data/playground";
 import { ArrowUpRight, X, FlaskConical, ExternalLink } from "lucide-react";
+import { Reveal } from "@/components/canvas/Reveal";
 
 export function PlaygroundSection() {
   const [selectedItem, setSelectedItem] = useState<PlaygroundItem | null>(null);
@@ -46,42 +47,44 @@ export function PlaygroundSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Editorial Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#DCD6C8]">
-          <div>
-            <div className="flex items-center gap-3">
-              <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#141414]">
-                BUILDS
-              </h2>
-              <div className="h-[1px] w-12 sm:w-20 bg-neutral-400" />
-              <span className="font-mono text-[11px] text-[#E0533C] font-semibold">
-                REAL SYSTEMS &amp; PROTOTYPES
-              </span>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#DCD6C8]">
+            <div>
+              <div className="flex items-center gap-3">
+                <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#141414]">
+                  BUILDS
+                </h2>
+                <div className="h-[1px] w-12 sm:w-20 bg-neutral-400" />
+                <span className="font-mono text-[11px] text-[#E0533C] font-semibold">
+                  REAL SYSTEMS &amp; PROTOTYPES
+                </span>
+              </div>
+              <p className="font-handwriting text-2xl text-neutral-600 mt-1">
+                &ldquo;Working systems, internal tools, and automation pipelines I&rsquo;ve built.&rdquo;
+              </p>
             </div>
-            <p className="font-handwriting text-2xl text-neutral-600 mt-1">
-              &ldquo;Working systems, internal tools, and automation pipelines I&rsquo;ve built.&rdquo;
-            </p>
-          </div>
 
-          <a
-            href="https://github.com/asheshthakur"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700 hover:text-neutral-950 transition-colors self-start sm:self-auto"
-          >
-            <span>VIEW ON GITHUB</span>
-            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </div>
+            <a
+              href="https://github.com/asheshthakur"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-700 hover:text-neutral-950 transition-colors self-start sm:self-auto"
+            >
+              <span>VIEW ON GITHUB</span>
+              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          </div>
+        </Reveal>
 
         {/* Builds Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {playgroundItems.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedItem(item)}
-              data-cursor="INSPECT BUILD →"
-              className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 group flex flex-col justify-between cursor-pointer"
-            >
+          {playgroundItems.map((item, idx) => (
+            <Reveal key={item.id} delay={idx * 70} className="flex">
+              <div
+                onClick={() => setSelectedItem(item)}
+                data-cursor="INSPECT BUILD →"
+                className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 group flex flex-col justify-between cursor-pointer w-full"
+              >
               <div>
                 {/* Card Top Metadata */}
                 <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-neutral-100">
@@ -157,6 +160,7 @@ export function PlaygroundSection() {
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 
