@@ -68,66 +68,12 @@ export const trajectoryMilestones: TrajectoryMilestone[] = [
 
 export const galleryPhotos: GalleryPhoto[] = [
   {
-    id: "dubai-frame",
-    title: "At the Dubai Frame",
-    location: "Dubai, UAE",
-    year: "2024",
-    src: "/assets/personal/dubai-frame.jpg",
-    caption: "Standing in front of the iconic golden Dubai Frame, symbolizing the bridge between heritage and ambitious future-building.",
-    aspect: "portrait"
-  },
-  {
-    id: "seated-portrait",
-    title: "The Workbench Portrait",
-    location: "Studio",
-    year: "2024",
-    src: "/assets/personal/portrait-seated.png",
-    caption: "Direct, focused, and ready to solve problems from first principles.",
-    aspect: "portrait"
-  },
-  {
-    id: "sunset-editorial",
-    title: "Golden Hour Reflection",
-    location: "India",
-    year: "2024",
-    src: "/assets/personal/sunset-editorial.jpg",
-    caption: "Quiet evenings after intense strategy sprints. Thinking through systems and narrative clarity.",
-    aspect: "portrait"
-  },
-  {
-    id: "lifestyle-thar",
-    title: "All-Terrain Exploration",
-    location: "Off-Road Terrain",
-    year: "2023",
-    src: "/assets/personal/lifestyle-thar.jpg",
-    caption: "High agency translates to the physical world: taking the path with no preexisting pavement.",
-    aspect: "portrait"
-  },
-  {
-    id: "coffee-ash",
-    title: "Deep Work Fuel",
-    location: "Kolkata, during bachelor's at iLEAD",
-    year: "2022",
-    src: "/assets/personal/coffee-ash.jpg",
-    caption: "The daily morning fuel before diving into data pipelines, decks, and creative research.",
-    aspect: "portrait"
-  },
-  {
-    id: "standing-portrait",
-    title: "Studio Profile",
-    location: "Studio",
-    year: "2024",
-    src: "/assets/personal/portrait-standing.jpg",
-    caption: "Clean, approachable, and grounded.",
-    aspect: "portrait"
-  },
-  {
     id: "lucy-lucidmediax",
     title: "The Inspiration Behind LucidMediax",
     location: "Home",
-    year: "2021",
+    year: "May 28, 2017 - March 9, 2025",
     src: "/assets/personal/lucy.jpg",
-    caption: "A little inspiration behind the name, spirit, and story of LucidMediax.",
+    caption: "Lucy came into our lives on May 28, 2017, at three months old, and stayed until March 9, 2025. She was my constant companion through every high and low, and the heart of our family. Before any medical test detected it, she refused to leave my father's side until we pushed for repeated tests and caught his cancer in time for him to survive. When I started my agency, I named LucidMediax after her so her name and what she meant to us would live on in everything I build.",
     aspect: "portrait"
   }
 ];

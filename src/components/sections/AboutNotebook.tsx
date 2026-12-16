@@ -150,51 +150,84 @@ export function AboutNotebook() {
 
         </div>
 
-        {/* Bottom Section: Real Life & Behind The Scenes Photo Gallery */}
+        {/* Bottom Section: The Inspiration Behind LucidMediax */}
         <div className="mt-14 pt-10 border-t border-[#DDD8CE]">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-2">
-              <Camera className="w-5 h-5 text-[#E0533C]" />
-              <h3 className="font-sans font-bold text-xl text-neutral-900">
-                Behind The Scenes &amp; Field Work
-              </h3>
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div className="flex items-center gap-2">
+                <Camera className="w-5 h-5 text-[#E0533C]" />
+                <h3 className="font-sans font-bold text-xl text-neutral-900">
+                  The Story Behind LucidMediax
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
+                PERSONAL NOTE // LUCY
+              </span>
             </div>
-            <span className="font-mono text-xs text-neutral-500">
-              {galleryPhotos.length} DOCUMENTED ARTIFACTS
-            </span>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {galleryPhotos.map((photo, idx) => (
-              <Reveal key={photo.id} delay={(idx % 4) * 55}>
-                <div
-                  onClick={() => setSelectedPhoto(photo)}
-                  data-cursor="OPEN IMAGE"
-                  className="group cursor-pointer bg-white p-3 rounded-xl border border-[#DDD8CE] shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
-                >
-                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-neutral-100 mb-3">
-                  <Image
-                    src={photo.src}
-                    alt={photo.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
-                </div>
-                <div className="px-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 mb-1">
-                    <span className="font-semibold text-neutral-800">{photo.location}</span>
-                    <span>{photo.year}</span>
+          {galleryPhotos[0] && (
+            <Reveal delay={70}>
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-[#DDD8CE] shadow-md relative">
+                <div className="absolute -top-3 right-12 w-24 h-5 masking-tape transform rotate-1 z-10" />
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Large Feature Image */}
+                  <div
+                    onClick={() => setSelectedPhoto(galleryPhotos[0])}
+                    data-cursor="OPEN IMAGE"
+                    className="lg:col-span-5 group cursor-pointer"
+                  >
+                    <div className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-xl overflow-hidden bg-neutral-100 border border-[#E8E4DA] shadow-sm">
+                      <Image
+                        src={galleryPhotos[0].src}
+                        alt={galleryPhotos[0].title}
+                        fill
+                        className="object-cover object-center group-hover:scale-102 transition-transform duration-500 ease-out"
+                        sizes="(max-width: 1024px) 100vw, 460px"
+                      />
+                    </div>
                   </div>
-                  <h4 className="font-sans font-bold text-sm text-neutral-900 group-hover:text-[#E0533C] transition-colors">
-                    {photo.title}
-                  </h4>
+
+                  {/* Story & Metadata */}
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-neutral-500">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#DDD8CE] font-semibold text-neutral-800">
+                        {galleryPhotos[0].location}
+                      </span>
+                      <span>·</span>
+                      <span className="text-[#E0533C] font-semibold">
+                        {galleryPhotos[0].year}
+                      </span>
+                    </div>
+
+                    <h4 className="font-sans font-bold text-2xl sm:text-3xl text-neutral-900 tracking-tight">
+                      {galleryPhotos[0].title}
+                    </h4>
+
+                    <p className="text-sm sm:text-base text-neutral-700 font-sans leading-relaxed">
+                      Lucy came into our lives on May 28, 2017, when she was three months old, and stayed with us until March 9, 2025. She was my constant partner through every high and low, and the heart of our family.
+                    </p>
+
+                    <p className="text-sm sm:text-base text-neutral-700 font-sans leading-relaxed">
+                      Before any medical test caught it, she refused to leave my father&rsquo;s side, sensing something was wrong until we pushed for repeated tests and discovered his cancer early enough for him to survive. When I started my agency, I named <strong className="font-semibold text-neutral-900">LucidMediax</strong> after her so her name and what she meant to us would live on in everything I build.
+                    </p>
+
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPhoto(galleryPhotos[0])}
+                        className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-neutral-800 hover:text-[#E0533C] transition-colors cursor-pointer"
+                      >
+                        <span>View Full Photograph</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-              </Reveal>
-            ))}
-          </div>
+            </Reveal>
+          )}
         </div>
 
       </div>
